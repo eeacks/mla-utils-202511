@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eeacks.cc MLA Utils</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <script src="//unpkg.com/alpinejs" defer></script>
+<style>
+.converterContainer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem;
+}
+.genHashContainer {
+    padding: 2rem;
+}
+.inputContainer {
+    max-width: 16rem; 
+}
+</style>
+</head>
+<body>
+<section class="section" x-data="{
+    GUARD_EXP: '0',
+    HEALER_EXP: '0',
+    ATTACKER_EXP: '0',
+    PlayedTime: '0',
+
+    lvl: '0',
+    exp: '0',
+    jug: '0',
+
+    async expToLevel() {
+        const _ = await fetch('/expToLevel', {
+            method: 'POST',
+            body: JSON.stringify({
+                exp: +this.exp
+            })
+        })
+        this.lvl = (await _.json())['lvl'].toString();
+    },
+    async levelToExp() {
+        const _ = await fetch('/levelToExp', {
+            method: 'POST',
+            body: JSON.stringify({
+                lvl: +this.lvl
+            })
+        })
+        this.exp = (await _.json())['exp'].toString();
+    },
+    async gen() {
+        const _ = await fetch('/genChecksum', {
+            method: 'POST',
+            body: JSON.stringify({
+                GUARD_EXP: +this.GUARD_EXP,
+                HEALER_EXP: +this.HEALER_EXP,
+                ATTACKER_EXP: +this.ATTACKER_EXP,
+                PlayedTime: +this.PlayedTime,
+            })
+        })
+        this.jug = (await _.json())['FinalJudgment'];
+    }
+}">
+<div class="container">
+    <h1 class="title">
+        Eeacks.cc MLA Utils (Beta)
+    </h1>
+    <hr>
+    <h2 class="is-size-4 has-text-weight-extrabold has-text-white">
+        [Exp] 🔁 [Level] Converter
+    </h2>
+    <div class="converterContainer">
+        <div>
+            <span class="is-size-4">Level</span>
+            <input class="input is-info" type="number" min="0" x-model="lvl" />
+        </div>
+        <span class="is-size-2"> = </span>
+        <div>
+            <span class="is-size-4">Exp</span>
+            <input class="input is-info" type="number" min="0" x-model="exp" />
+        </div>
+    </div>
+    <div style="padding-left: 2rem; margin-bottom: 2rem;">
+        
+        <button class="button" style="margin-top: auto;" x-on:click="levelToExp">
+            LevelToExp
+        </button>
+
+        <button class="button" style="margin-top: auto;" x-on:click="expToLevel" >
+            ExpToLevel
+        </button>
+        
+    </div>
+    <div class="content" style="margin-left: 2rem;">
+        <h3>Did you know?</h3>
+        <p>
+            The level limit is somewhere between in 900 - 1100. Your game will crash if you go in this range.<br>
+            I haven't tested the exact value yet.
+        </p>
+    </div>
+<!--  -->
+    <h2 class="is-size-4 has-text-weight-extrabold has-text-white">
+        Hash Generator
+    </h2>
+    <div class="genHashContainer">
+        <p class="is-size-3">Step 1</p>
+        <span>
+            You will need convert your level to exp because game stores exp only, and fill exact exp you want here.
+        </span>
+        <div style="padding-left: 2rem;">
+            <div class="inputContainer">
+                <span class="is-size-4">GUARD_EXP</span>
+                <input class="input is-info"  type="number" min="0" x-model="GUARD_EXP" />
+            </div>
+            <div class="inputContainer">
+                <span class="is-size-4">HEALER_EXP</span>
+                <input class="input is-info"  type="number" min="0" x-model="HEALER_EXP" />
+            </div>
+            <div class="inputContainer">
+                <span class="is-size-4">ATTACKER_EXP</span>
+                <input class="input is-info"  type="number" min="0" x-model="ATTACKER_EXP" />
+            </div>
+            <div class="inputContainer">
+                <span class="is-size-4">PlayedTime</span>
+                <span class="is-size-8">(times played)</span>
+                <input class="input is-info"  type="number" min="0" x-model="PlayedTime" />
+            </div>
+            
+        </div>
+        
+        <p class="is-size-3">Step 2</p>
+        <span>
+            so we compute checksum for your save, it can pass the security check of world, nobody thinks you are modifing the value anymore
+        </span><br>
+        <button class="button is-primary" style="margin-top: 1rem; margin-left: 2rem;" x-on:click="gen">
+            Compute Checksum
+        </button>
+        
+        <p class="is-size-3">Step 3</p>
+        <span>
+            step 3 is hit the 'Compute Checksum' Button, this should generate a value to 'FinalJudgment' input, set the persistence data 'FinalJudgment' to the checksum as <b>Int64</b>
+        </span>
+        <div style="padding-left: 2rem;">
+            <div class="inputContainer">
+                <span class="is-size-4">FinalJudgment(Checksum): </span>
+                <input class="input is-info"  type="number" min="0" x-model="jug" />
+            </div>
+        </div>
+    </div>
+    <div class="content" style="margin-left: 2rem;">
+        <h3>Did you know? V2</h3>
+        <p>
+            The only checked values are GUARD_EXP, HEALER_EXP, ATTACKER_EXP, PlayedTime.
+        </p>
+    </div>
+    
+    <div class="content">
+        <h3>Usage</h3>
+        <p>
+            yeyeye i know i know, you need help yourself to find a way to set the persistence data and most easy way is call the 'VRC.SDK3.Persistence.PlayerData.SetInt' <br>
+            don't ask if you have no clue what i mean. 
+        </p>
+    </div>
+
+    <p class="is-size-4 has-text-weight-extrabold has-text-white">
+        Achievement, Soon(tm)
+    </p>
+</div>
+</section>
+</body>
+<script>
+</script>
+</html>
