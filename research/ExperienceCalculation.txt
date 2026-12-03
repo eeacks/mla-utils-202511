@@ -1,0 +1,7 @@
+
+exp to level
+floor(sqrt(8100 + (exp * 40) - 90) / 20.0)
+
+
+level to exp
+(10 * level * level) + (90 * level)

@@ -1,0 +1,372 @@
+14000000
+
+PlayerData dump:
+[0] Quest0    -> Good at Guard
+[1] Quest1    -> Healer Master 
+[2] Quest2    -> Good at Heal
+[3] Quest3    -> Check In
+[4] Quest4    -> Login
+[5] DaMon
+[6] SkillUnlockInfo
+[7] PrNee
+[8] PrTeEx
+[9] Date
+[10] Language
+[11] FinalJudgment
+[12] GUARD_EXP
+[13] HEALER_EXP
+[14] ATTACKER_EXP
+[15] PlayedTime
+[16] Vers
+[17] GameVersion
+[18] JobInfo
+[19] JobInfo_GUARD
+[20] JobInfo_HEALER
+[21] JobInfo_ATTACKER
+[22] CheckSaved
+[23] TotalQuest
+
+
+PlayerData
+Quest3 -> 4
+
+Udon
+DailyUI -> ClickD
+
+All/PlayerJoinedManager/Daily/DailyUI/Image/GiftGroup/QuestD/GiftBox(Clone) -> _interact
+
+(substring mode)
+QuestD/GiftBox(Clone) -> _interact
+
+
+
+
+
+PlayerJoinedManager
+
+EXCht  <-- cheater falg
+
+__0_exp__param
+__0_GetEXP
+
+0x00000798  PUSH,0x00000003(_playerJoinedManager[VRC.Udon.UdonBehaviour]) // 
+0x000007a0  PUSH,0x0000001f(__const_SystemString_4[System.String]) // EXCht
+0x000007a8  PUSH,0x00000016(__const_SystemBoolean_1[System.Boolean]) // GiftBox
+0x000007b0  EXTERN,"VRCUdonCommonInterfacesIUdonEventReceiver.__SetProgramVariable__SystemString_SystemObject__SystemVoid" // UnknownCall
+0x000007b8  PUSH,0x00000003(_playerJoinedManager[VRC.Udon.UdonBehaviour]) // 
+0x000007c0  PUSH,0x00000023(__const_SystemString_8[System.String]) // __0_exp__param
+0x000007c8  PUSH,0x0000004b(__lcl_Get_SystemInt32_0[System.Int32]) // 
+0x000007d0  EXTERN,"VRCUdonCommonInterfacesIUdonEventReceiver.__SetProgramVariable__SystemString_SystemObject__SystemVoid" // UnknownCall
+0x000007d8  PUSH,0x00000003(_playerJoinedManager[VRC.Udon.UdonBehaviour]) // 
+0x000007e0  PUSH,0x00000024(__const_SystemString_9[System.String]) // __0_GetEXP
+0x000007e8  EXTERN,"VRCUdonCommonInterfacesIUdonEventReceiver.__SendCustomEvent__SystemString__SystemVoid" // UnknownCall
+0x000007f0  PUSH,0x00000003(_playerJoinedManager[VRC.Udon.UdonBehaviour]) // 
+0x000007f8  PUSH,0x0000001f(__const_SystemString_4[System.String]) // EXCht
+0x00000800  PUSH,0x0000000f(__const_SystemBoolean_0[System.Boolean]) // GiftBox
+0x00000808  EXTERN,"VRCUdonCommonInterfacesIUdonEventReceiver.__SetProgramVariable__SystemString_SystemObject__SystemVoid" // UnknownCall
+0x00000810  PUSH,0x0000000b(SaveDataString[System.String]) // 
+0x00000818  PUSH,0x00000025(__const_SystemString_10[System.String]) // 
+0x00000820  PUSH,0x00000051(__intnl_SystemBoolean_5[System.Boolean]) // 
+0x00000828  EXTERN,"SystemString.__op_Inequality__SystemString_SystemString__SystemBoolean" // UnknownCall
+0x00000830  PUSH,0x00000051(__intnl_SystemBoolean_5[System.Boolean]) // 
+0x00000838  JNE Block_8E0
+
+==================================================================================================================
+// Persistence
+
+You know what is weird here, no direct writes to Persistence xdd, that means, there must dispatcher to write persistence centerly
+
+
+[All/PlayerJoinedManager/Job/JobUI] (48 times)
+-------------[reads]------------
+| 0x00000CD4 Date (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00000D04 Date (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x000011D8 DaMon (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00001208 DaMon (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x000012C8 SkillUnlockInfo (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x000012F8 SkillUnlockInfo (VRCSDK3PersistencePlayerData.__GetString__VRCSDKBaseVRCPlayerApi_SystemString__SystemString)
+| 0x00001318 PrNee (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00001348 PrNee (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00001388 PrTeEx (VRCSDK3PersistencePlayerData.__GetFloat__VRCSDKBaseVRCPlayerApi_SystemString__SystemSingle)
+| 0x00001538 JobInfo (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00001568 JobInfo (VRCSDK3PersistencePlayerData.__GetString__VRCSDKBaseVRCPlayerApi_SystemString__SystemString)
+| 0x00001630 JobInfo_GUARD (VRCSDK3PersistencePlayerData.__GetString__VRCSDKBaseVRCPlayerApi_SystemString__SystemString)
+| 0x00001774 JobInfo_HEALER (VRCSDK3PersistencePlayerData.__GetString__VRCSDKBaseVRCPlayerApi_SystemString__SystemString)
+| 0x000018B8 JobInfo_ATTACKER (VRCSDK3PersistencePlayerData.__GetString__VRCSDKBaseVRCPlayerApi_SystemString__SystemString)
+| 0x00001A0C Language (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00001A4C Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00001E14 GameVersion (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00001E54 FinalJudgment (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00001EAC GUARD_EXP (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00001F18 HEALER_EXP (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00001F84 ATTACKER_EXP (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x0000207C GameVersion (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x000020DC FinalJudgment (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x0000213C GUARD_EXP (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x0000219C HEALER_EXP (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x000021FC ATTACKER_EXP (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x0000225C PlayedTime (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x000022BC Vers (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00002ED8 GUARD_EXP (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00002F08 GUARD_EXP (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00003490 HEALER_EXP (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x000034C0 HEALER_EXP (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00003A48 ATTACKER_EXP (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00003A78 ATTACKER_EXP (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x0000406C CheckSaved (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x000040CC CheckSaved (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00008800 Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00008AB0 Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00009B60 Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00009E10 Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x0000AEC0 Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x0000B170 Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x0000F2C0 Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x0000F4C8 Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x0000F710 Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x0000F918 Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x0000FB60 Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x0000FD68 Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+-------------[writes]------------
+| 0x00000DDC Quest0 (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00000DF4 Quest1 (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00000E0C Quest2 (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00000E24 Quest3 (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00000E3C Quest4 (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00000E54 DaMon (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00000E6C SkillUnlockInfo (VRCSDK3PersistencePlayerData.__SetString__SystemString_SystemString__SystemVoid)
+| 0x00000E84 PrNee (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00000E9C PrTeEx (VRCSDK3PersistencePlayerData.__SetFloat__SystemString_SystemSingle__SystemVoid)
+| 0x00000EFC Date (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00001CC8 Language (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x0000210C FinalJudgment (VRCSDK3PersistencePlayerData.__SetLong__SystemString_SystemInt64__SystemVoid)
+| 0x0000216C GUARD_EXP (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x000021CC HEALER_EXP (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x0000222C ATTACKER_EXP (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x0000228C PlayedTime (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x0000232C Vers (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00002344 GameVersion (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00002CA0 SkillUnlockInfo (VRCSDK3PersistencePlayerData.__SetString__SystemString_SystemString__SystemVoid)
+| 0x0000BE24 JobInfo (VRCSDK3PersistencePlayerData.__SetString__SystemString_SystemString__SystemVoid)
+| 0x0000BE3C JobInfo_GUARD (VRCSDK3PersistencePlayerData.__SetString__SystemString_SystemString__SystemVoid)
+| 0x0000BE54 JobInfo_HEALER (VRCSDK3PersistencePlayerData.__SetString__SystemString_SystemString__SystemVoid)
+| 0x0000BE6C JobInfo_ATTACKER (VRCSDK3PersistencePlayerData.__SetString__SystemString_SystemString__SystemVoid)
+---------------------------------
+
+
+[All/PlayerItem] (21 times)
+-------------[reads]------------
+| 0x0000073C PhantomBlood (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x0000076C PhantomBlood (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x000007E0 SpeedSlash (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00000810 SpeedSlash (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00000884 Rich (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x000008B4 Rich (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00000928 Relief (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00000958 Relief (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x000009CC FinalJudgment (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00008B38 GUARD_EXP (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00008C70 HEALER_EXP (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00008DA8 ATTACKER_EXP (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00008EAC PlayedTime (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x0000910C FinalJudgment (VRCSDK3PersistencePlayerData.__GetLong__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt64)
+| 0x000092D8 GUARD_EXP (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00009410 HEALER_EXP (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00009548 ATTACKER_EXP (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x0000964C PlayedTime (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x0000B1F8 Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x0000B650 Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x0000C6C8  (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+-------------[writes]------------
+| 0x00000BD4 PhantomBlood (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00000BEC SpeedSlash (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00000C04 Rich (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00000C1C Relief (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00001030 CheckSaved (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00009054 FinalJudgment (VRCSDK3PersistencePlayerData.__SetLong__SystemString_SystemInt64__SystemVoid)
+| 0x0000C700  (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+---------------------------------
+
+
+
+[All/PlayerJoinedManager/Collect/CollectUI/Image/Scroll View/Viewport/Content/ItemGroup/DefeatTheRabbit] (6 times)
+-------------[reads]------------
+| 0x00000928 M18_Dead
+| 0x00000958 M18_Dead
+| 0x00000D18 Language
+| 0x00000E1C Language
+| 0x00001E98 Language
+| 0x0000210C Language
+-------------[writes]------------
+| 0x00002CA4 usingCollection
+| 0x00002CBC usingCollectionLevel
+---------------------------------
+[All/PlayerJoinedManager/Collect/CollectUI/Image/Scroll View/Viewport/Content/ItemGroup/Scorching Corridor] (6 times)
+-------------[reads]------------
+| 0x00000928 S8_E
+| 0x00000958 S8_E
+| 0x00000D18 Language
+| 0x00000E1C Language
+| 0x00001E98 Language
+| 0x0000210C Language
+
+[All/PlayerJoinedManager/Collect/CollectUI/Image/Scroll View/Viewport/Content/ItemGroup/TotalMoney] (6 times)
+-------------[reads]------------
+| 0x00000928 TotalGold (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00000958 TotalGold (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00000D18 Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00000E1C Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x00001E98 Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+| 0x0000210C Language (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+-------------[writes]------------
+| 0x00002CA4 usingCollection (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00002CBC usingCollectionLevel (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+
+
+
+# Achievements
+
+these are achievements and it is a prefab with public variable 'DataName' to setup
+it will detect the persistence state with value of 'DataName'
+once it is '9315' then it is unlocked, 
+
+note value '9315' is a constant value and could be change in future,
+however, if this value can be changed, means potential causes normal player's achievement losing.
+
+that ain't the truth, the persistence stores exactly the times you had on a event.
+let's say the 'Drowned' achievement, set the persience to '9315' made the display showing 9315 times
+
+these 'S12_E' shits probably 'Scene 12_E'
+
+
+### Checked Achievements
+
+the 'hint' from author is funny, 
+if you setting something that triggers cheat detection, 
+potentially given the information that this variable is important and needs to be protected
+
+PlayedTime means how many games played, nice english moment
+
+Crashing:
+- PlayedTime
+
+Safe: 
+- GUARD_EXP
+- HEALER_EXP
+- ATTACKER_EXP
+- WinTime
+- SurviveTime
+- GetHit
+- HealTime
+- DeadTime
+
+weird xd
+
+### Normal Achievements
+
+- VIP - Sponsor
+- VIPEXP - Sponsor exp
+
+
+[All/PlayerJoinedManager/Collect/CollectUI/Image/Scroll View/Viewport/Content/ItemGroup/WinTIme] (6 times)
+-------------[reads]------------
+| 0x00000928 WinTime (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00000958 WinTime (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+-------------[writes]------------
+| 0x00002CA4 usingCollection (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00002CBC usingCollectionLevel (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+---------------------------------
+[All/PlayerJoinedManager/Collect/CollectUI/Image/Scroll View/Viewport/Content/ItemGroup/Drown] (6 times)
+-------------[reads]------------
+| 0x00000928 Drown (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00000958 Drown (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+-------------[writes]------------
+| 0x00002CA4 usingCollection (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00002CBC usingCollectionLevel (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+---------------------------------
+[All/PlayerJoinedManager/Collect/CollectUI/Image/Scroll View/Viewport/Content/ItemGroup/Jump Paradise] (6 times)
+-------------[reads]------------
+| 0x00000928 S7_E (VRCSDK3PersistencePlayerData.__HasKey__VRCSDKBaseVRCPlayerApi_SystemString__SystemBoolean)
+| 0x00000958 S7_E (VRCSDK3PersistencePlayerData.__GetInt__VRCSDKBaseVRCPlayerApi_SystemString__SystemInt32)
+-------------[writes]------------
+| 0x00002CA4 usingCollection (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+| 0x00002CBC usingCollectionLevel (VRCSDK3PersistencePlayerData.__SetInt__SystemString_SystemInt32__SystemVoid)
+---------------------------------
+
+
+# FinalJudgment
+
+persistence 'FinalJudgment' seems the checksum of the userdata
+
+if ur data had a manipulation, it will calculate the new value and write it back as a verification
+
+the sign starts on PlayerItem func '__0_AddSkill'
+
+here are the handwrote decompiled code:
+
+TemoID = UnityRandom.Range(1,9)
+__intnl_SystemString_22 = UnityRandom.Range(1,9).toString()
+
+guardLevel = JobUI.ExpToLevel(PlayerData.GetInt("GUARD_EXP"))
+__intnl_SystemInt32_55 = (guardLevel + 17) * 12 + 421
+
+healerLevel = JobUI.ExpToLevel(PlayerData.GetInt("HEALER_EXP"))
+__intnl_SystemInt32_60 = (healerLevel + 32) * 7 + __intnl_SystemInt32_55
+
+attackerLevel = JobUI.ExpToLevel(PlayerData.GetInt("ATTACKER_EXP"))
+__intnl_SystemInt32_65 = (attackerLevel + 8) * 7 + __intnl_SystemInt32_60
+
+playedTime = PlayerData.GetInt("PlayedTime");
+
+__intnl_SystemString_24 = __intnl_SystemString_22 + ((playedTime + 3) * 4 + __intnl_SystemInt32_65).toString()
+
+__intnl_SystemString_26 = UnityRandom.Range(1, 9).toString() + __intnl_SystemString_24
+
+// big int
+__intnl_SystemInt64_0 = parseInt(__intnl_SystemString_26)
+
+// to int 64
+TemoIDI64 = TemoID.toInt64();
+
+__intnl_SystemInt64_2 = __intnl_SystemInt64_0 * TemoIDI64
+
+PlayerData.SetLong(
+    "FinalJudgment",
+    parseInt(Concat(__intnl_SystemInt64_2, TemoID.toString()))
+)
+
+
+//=====================================
+// verify logic
+
+written in js 
+
+
+//==============================
+// seed gen logic
+
+PS C:\Users\Administrator> $ticks = 0x08dd29f73c314000 # (__const_SystemDateTime_0)
+PS C:\Users\Administrator> $dt = [System.DateTime]::new($ticks, [System.DateTimeKind]::Utc)
+PS C:\Users\Administrator> $isoString = $dt.ToString("yyyy-MM-ddTHH:mm:ssZ")
+PS C:\Users\Administrator> Write-Output $isoString
+2025-01-01T00:00:00Z
+
+0x00001048  PUSH,0x000002a0(__intnl_SystemDateTime_0[System.DateTime]) // 
+0x00001050  EXTERN,"VRCSDKBaseNetworking.__GetNetworkDateTime__SystemDateTime" // StaticCall
+0x00001058  PUSH,0x000002a0(__intnl_SystemDateTime_0[System.DateTime]) // 
+0x00001060  PUSH,0x000000c9(__const_SystemDateTime_0[System.DateTime]) // [Unknown ValueType]
+0x00001068  PUSH,0x000002a1(__intnl_SystemTimeSpan_0[System.TimeSpan]) // 
+0x00001070  EXTERN,"SystemDateTime.__Subtract__SystemDateTime__SystemTimeSpan" // ThisCall
+0x00001078  PUSH,0x000002a1(__intnl_SystemTimeSpan_0[System.TimeSpan]) // 
+0x00001080  PUSH,0x000002a2(__intnl_SystemDouble_0[System.Double]) // 
+0x00001088  EXTERN,"SystemTimeSpan.__get_TotalMinutes__SystemDouble" // ThisCall
+0x00001090  PUSH,0x000002a2(__intnl_SystemDouble_0[System.Double]) // 
+0x00001098  PUSH,0x000002a3(__intnl_SystemDouble_1[System.Double]) // 
+0x000010a0  EXTERN,"SystemMath.__Truncate__SystemDouble__SystemDouble" // StaticCall
+0x000010a8  PUSH,0x000002a3(__intnl_SystemDouble_1[System.Double]) // 
+0x000010b0  PUSH,0x00000295(__intnl_SystemInt32_7[System.Int32]) // 
+0x000010b8  EXTERN,"SystemConvert.__ToInt32__SystemDouble__SystemInt32" // StaticCall
+0x000010c0  PUSH,0x00000295(__intnl_SystemInt32_7[System.Int32]) // 
+0x000010c8  EXTERN,"UnityEngineRandom.__InitState__SystemInt32__SystemVoid" // StaticCall
+
+

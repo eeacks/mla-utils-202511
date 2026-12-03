@@ -1,0 +1,342 @@
+[
+    {
+        "name": "Rock Golem Exterminator",
+        "object": "DefeatTheGolem",
+        "persistenceName": "M1_Dead"
+    },
+    {
+        "name": "Patreon Rewards",
+        "object": "ExtraEXP",
+        "persistenceName": "VIPEXP"
+    },
+    {
+        "name": "Beginner Attacker",
+        "object": "AttackerLevel",
+        "persistenceName": "ATTACKER_EXP"
+    },
+    {
+        "name": "Gremlin",
+        "object": "MachineKiller",
+        "persistenceName": "MachineKiller"
+    },
+    {
+        "name": "Missile Launcher Exterminator",
+        "object": "DefeatTheMissileLauncher",
+        "persistenceName": "M16_Dead"
+    },
+    {
+        "name": "Jumpscare",
+        "object": "JumpScare",
+        "persistenceName": "JumpScare"
+    },
+    {
+        "name": "Benevolence",
+        "object": "Benevolence",
+        "persistenceName": "HealTime"
+    },
+    {
+        "name": "Cat's Grave",
+        "object": "Cat's Grave",
+        "persistenceName": "W_Mili"
+    },
+    {
+        "name": "Ghost Mage Exterminator",
+        "object": "DefeatTheGhostMage",
+        "persistenceName": "M7_Dead"
+    },
+    {
+        "name": "The Factory",
+        "object": "Sweatshop",
+        "persistenceName": "S9_E"
+    },
+    {
+        "name": "Cleared [Fortified]",
+        "object": "BreakToughness",
+        "persistenceName": "BreakToughness"
+    },
+    {
+        "name": "Ancient Hall",
+        "object": "Stone Ancient Hall",
+        "persistenceName": "S2_E"
+    },
+    {
+        "name": "Cube Trail",
+        "object": "Block Promenade",
+        "persistenceName": "S15_E"
+    },
+    {
+        "name": "Ghostland",
+        "object": "Haunted Graveyard",
+        "persistenceName": "S16_E"
+    },
+    {
+        "name": "Asphyxia",
+        "object": "Asphyxia",
+        "persistenceName": "Asphyxia"
+    },
+    {
+        "name": "Cleared [Fog]",
+        "object": "BreakFog",
+        "persistenceName": "BreakFog"
+    },
+    {
+        "name": "OrcHero Exterminator",
+        "object": "DefeatTheOrcHero",
+        "persistenceName": "M5_Dead"
+    },
+    {
+        "name": "There's A Betrayer Among Uss",
+        "object": "There's a mole",
+        "persistenceName": "TAMole"
+    },
+    {
+        "name": "Rough Village",
+        "object": "Rough Village",
+        "persistenceName": "S3_E"
+    },
+    {
+        "name": "Lone Hero",
+        "object": "LoneHero",
+        "persistenceName": "LoneHero"
+    },
+    {
+        "name": "Misty Labyrinth",
+        "object": "Misty Labyrinth",
+        "persistenceName": "S4_E"
+    },
+    {
+        "name": "Withstand Everything",
+        "object": "BearEverything",
+        "persistenceName": "GetHit"
+    },
+    {
+        "name": "The Expert of Parry",
+        "object": "ParryVenerable",
+        "persistenceName": "Parry"
+    },
+    {
+        "name": "Red Blue Town",
+        "object": "Red Blue Town",
+        "persistenceName": "S13_E"
+    },
+    {
+        "name": "Sword in the Snow",
+        "object": "Sword in the Snow",
+        "persistenceName": "HolySwordBox"
+    },
+    {
+        "name": "Tomb Theft",
+        "object": "Treasure Chest",
+        "persistenceName": "DotGift"
+    },
+    {
+        "name": "Soldier Exterminator",
+        "object": "DefeatTheSoldier",
+        "persistenceName": "M9_Dead"
+    },
+    {
+        "name": "Ghost Exterminator",
+        "object": "DefeatTheGhost",
+        "persistenceName": "M4_Dead"
+    },
+    {
+        "name": "Blackstone Cave",
+        "object": "Blackstone Cave",
+        "persistenceName": "S10_E"
+    },
+    {
+        "name": "Gather!",
+        "object": "Targeted",
+        "persistenceName": "Targeted"
+    },
+    {
+        "name": "Shadow Throne",
+        "object": "Shadow Throne",
+        "persistenceName": "S6_E"
+    },
+    {
+        "name": "A Taste Of Death",
+        "object": "DeadTime",
+        "persistenceName": "DeadTime"
+    },
+    {
+        "name": "Cactus Exterminator",
+        "object": "DefeatTheCactus",
+        "persistenceName": "M15_Dead"
+    },
+    {
+        "name": "",
+        "object": "GuardLevel",
+        "persistenceName": "GUARD_EXP"
+    },
+    {
+        "name": "Sponsor",
+        "object": "VIP",
+        "persistenceName": "VIP"
+    },
+    {
+        "name": "Yummy",
+        "object": "Yummy",
+        "persistenceName": "Eaten"
+    },
+    {
+        "name": "First Win",
+        "object": "WinTIme",
+        "persistenceName": "WinTime"
+    },
+    {
+        "name": "Drowned",
+        "object": "Drown",
+        "persistenceName": "Drown"
+    },
+    {
+        "name": "Jumpland Paradise",
+        "object": "Jump Paradise",
+        "persistenceName": "S7_E"
+    },
+    {
+        "name": "Ice Dragon Canyon",
+        "object": "Ice Dragon Canyon",
+        "persistenceName": "S17_E"
+    },
+    {
+        "name": "Despised...",
+        "object": "Despise",
+        "persistenceName": "Despise"
+    },
+    {
+        "name": "Pighead Exterminator",
+        "object": "DefeatThePighead",
+        "persistenceName": "M3_Dead"
+    },
+    {
+        "name": "",
+        "object": "HealerLevel",
+        "persistenceName": "HEALER_EXP"
+    },
+    {
+        "name": "Marsh Gas Explosion",
+        "object": "Marsh Gas Explosion",
+        "persistenceName": "MGEXPL"
+    },
+    {
+        "name": "Crushed By Falling Rocks",
+        "object": "FallingRocks",
+        "persistenceName": "FallingRocks"
+    },
+    {
+        "name": "Bear Exterminator",
+        "object": "DefeatTheBear",
+        "persistenceName": "M17_Dead"
+    },
+    {
+        "name": "Forgotten Mineshaft",
+        "object": "Lost Mine Shaft",
+        "persistenceName": "S12_E"
+    },
+    {
+        "name": "Cleared [Pandaemonium]",
+        "object": "BreakQuadruple",
+        "persistenceName": "BreakQuadruple"
+    },
+    {
+        "name": "Cleared [Double]",
+        "object": "BreakTwins",
+        "persistenceName": "BreakTwins"
+    },
+    {
+        "name": "Hello World",
+        "object": "PlayedTime",
+        "persistenceName": "PlayedTime"
+    },
+    {
+        "name": "Lunar Wolf Exterminator",
+        "object": "DefeatTheMoonWoof",
+        "persistenceName": "M13_Dead"
+    },
+    {
+        "name": "",
+        "object": "TotalMoney",
+        "persistenceName": "TotalGold"
+    },
+    {
+        "name": "Voxel Courtyard",
+        "object": "Cube Courtyard",
+        "persistenceName": "S1_E"
+    },
+    {
+        "name": "Magic Mechanism",
+        "object": "Magic mechanism",
+        "persistenceName": "HolyWandBox"
+    },
+    {
+        "name": "Rabbit Exterminator",
+        "object": "DefeatTheRabbit",
+        "persistenceName": "M18_Dead"
+    },
+    {
+        "name": "Scorching Corridor",
+        "object": "Scorching Corridor",
+        "persistenceName": "S8_E"
+    },
+    {
+        "name": "Mentor",
+        "object": "Mentor",
+        "persistenceName": "Mentor"
+    },
+    {
+        "name": "Fire Elemental Exterminator",
+        "object": "DefeatTheLava",
+        "persistenceName": "M12_Dead"
+    },
+    {
+        "name": "Cleared [Enraged]",
+        "object": "BreakRage",
+        "persistenceName": "BreakRage"
+    },
+    {
+        "name": "Mushroom Exterminator",
+        "object": "DefeatTheMushroom",
+        "persistenceName": "M6_Dead"
+    },
+    {
+        "name": "Task-Master",
+        "object": "TotalQuest",
+        "persistenceName": "TotalQuest"
+    },
+    {
+        "name": "I'm Still Alive",
+        "object": "SurviveTime",
+        "persistenceName": "SurviveTime"
+    },
+    {
+        "name": "FlyingBeetle Exterminator",
+        "object": "DefeatTheFlyingBeetle",
+        "persistenceName": "M8_Dead"
+    },
+    {
+        "name": "Comrade-in-arms",
+        "object": "ShareBox",
+        "persistenceName": "ShareBox"
+    },
+    {
+        "name": "Red Oriental Street",
+        "object": "Red Wind Street",
+        "persistenceName": "S14_E"
+    },
+    {
+        "name": "Dance Hall",
+        "object": "DanceRoom",
+        "persistenceName": "S18_E"
+    },
+    {
+        "name": "Storm Tower",
+        "object": "Black Wind Tower",
+        "persistenceName": "S5_E"
+    },
+    {
+        "name": "Late-Night Drinking District",
+        "object": "Midnight Liquor Street",
+        "persistenceName": "S11_E"
+    }
+]
